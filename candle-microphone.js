@@ -58,12 +58,18 @@
     const rms=Math.sqrt(sum/wave.length);
     // Spectral flatness rejects narrow tones such as the siren.
     const binHz=localContext.sampleRate/analyser.fftSize;
-    let power=0,logPower=0,count=0;
-    for(let i=Math.ceil(180/binHz);i<Math.min(spectrum.length,Math.floor(6000/binHz));i++){
-     const p=Math.max(1e-12,Math.pow(10,spectrum[i]/10));power+=p;logPower+=Math.log(p);count++;
+    let power=0,logPower=0,count=0,low=0,lowLog=0,lowCount=0,peak=0;
+    for(let i=Math.ceil(95/binHz);i<Math.min(spectrum.length,Math.floor(6000/binHz));i++){
+     const p=Math.max(1e-12,Math.pow(10,spectrum[i]/10)),log=Math.log(p);
+     if(i*binHz>=180){power+=p;logPower+=log;count++;}
+     if(i*binHz<1000){low+=p;lowLog+=log;lowCount++;peak=Math.max(peak,p);}
     }
     const flatness=count?Math.exp(logPower/count)/(power/count):0;
-    const result=detector.update(rms,flatness,now-previous);previous=now;
+    // Wind at a laptop mic can be mostly low-frequency noise. A strong
+    // isolated peak in this band is more likely to be the siren or a voice.
+    const wind=lowCount>0&&low>power*.48&&peak<low*.28&&
+     Math.exp(lowLog/lowCount)>.21*(low/lowCount);
+    const result=detector.update(rms,flatness,now-previous,wind);previous=now;
     fill.style.transform='scaleX('+Math.max(result.progress,result.level*.3||0)+')';
     status(result.calibrating?'calibrating':'listening',result.calibrating?'One moment. Keep quiet while the microphone adjusts.':'Blow toward your microphone to put it out.');
     if(result.trigger){window.CandleExperience.extinguish('microphone');return;}
