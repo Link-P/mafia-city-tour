@@ -2,7 +2,7 @@
 // A sustained, broadband rise above the room noise, not a speech recognizer.
 // Separate from microphone access so the decision can be checked offline.
 (() => {
- const MIN_LEVEL=.006, RISE=2.35, HOLD_MS=460;
+ const MIN_LEVEL=.0048, RISE=2.10, HOLD_MS=460;
  class BlowDetector {
   constructor(){this.elapsed=0;this.samples=[];this.floor=.003;this.held=0;this.fired=false;}
   update(rms,flatness,dt,wind=false){
