@@ -16,7 +16,7 @@ export class BiteDetector {
 }
 export async function loadTracker(){
  const {FilesetResolver,FaceLandmarker}=await import('./assets/vision/vision_bundle.js');
- const files=await FilesetResolver.forVisionTasks(new URL('./assets/vision/wasm',import.meta.url).href);
+ const files=await FilesetResolver.forVisionTasks(new URL('./vision/wasm',import.meta.url).href);
  return FaceLandmarker.createFromOptions(files,{
   baseOptions:{modelAssetPath:new URL('./assets/vision/face.task',import.meta.url).href,delegate:'CPU'},
   runningMode:'VIDEO',numFaces:1,minFaceDetectionConfidence:.55,
