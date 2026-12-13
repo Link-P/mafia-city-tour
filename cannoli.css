@@ -1,0 +1,84 @@
+#dessert {
+ position:fixed; inset:0; margin:0; border:0; width:100%; max-width:none;
+ height:100dvh; max-height:none; overflow:hidden; background:transparent; box-shadow:none;
+}
+#dessert::backdrop {
+ background:radial-gradient(ellipse at 50% 39%,#1c100533,#1009049c 60%,#090503da);
+ backdrop-filter:blur(4px) brightness(.72);
+}
+body:has(#dessert[open]) :is(#hotspots,.walkbar,.topbar,#arduinoConnection){visibility:hidden}
+.dessert-content {
+ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%);
+ width:100%; text-align:center; color:#fff4de;
+}
+#pastry {
+ display:block; position:relative; margin:0 auto; padding:0; width:min(88vw,76vh,680px);
+ aspect-ratio:2; transform:rotate(-7deg); filter:drop-shadow(0 22px 20px #100400aa);
+ animation:offer .5s ease-out;
+}
+.pastry-sprite {
+ display:block; width:100%; height:100%;
+ background:url("assets/cannoli.png") center top / 100% 200% no-repeat;
+}
+#pastry:disabled{cursor:default;opacity:1}
+#pastry:disabled .pastry-sprite {
+ background-position:center bottom; transform:translateX(21%);
+ animation:take-bite .5s cubic-bezier(.2,.8,.3,1);
+}
+#bitePrompt,#invitation,#dishName {
+ position:absolute; left:50%; top:100%; transform:translateX(-50%);
+ width:94%; margin:1.5vh 0 0; text-shadow:0 2px 12px #000,0 1px 5px #000;
+ font:italic 400 clamp(20px,2.1vw,32px)/1.26 var(--serif); text-wrap:balance;
+}
+#invitation{font-size:clamp(23px,min(4vw,5.6vh),54px);animation:invite .45s .22s both}
+#dessertReturn {
+ position:absolute; left:50%; transform:translateX(-50%); bottom:max(6%,env(safe-area-inset-bottom));
+ padding:13px 25px; background:#211b15ed; color:#fff1d8; border:1px solid #e4cfaa85;
+ font:500 15px var(--sans); border-radius:4px; white-space:nowrap;
+}
+#dessertReturn:hover{background:#453426;border-color:#fff0d0}
+@media(max-height:540px){.dessert-content{top:34%}#pastry{width:62vh}#dessertReturn{bottom:3%;padding:10px 18px}}
+@keyframes offer{from{opacity:0;transform:translateY(12%) scale(.81) rotate(-4deg)}}
+@keyframes take-bite{0%{transform:scale(1.08)}35%{transform:translateX(3%) rotate(-6deg)}}
+@keyframes invite{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#dessert[open],#pastry,#pastry:disabled .pastry-sprite,#invitation{animation:none}}
+
+.tasting{transform:translate(-50%,-50%);justify-content:center;min-width:38px}
+#dessert[data-tasting] .pastry-sprite{display:none}
+#dessert[data-tasting] #pastry{
+ width:min(78vw,49dvh,470px);aspect-ratio:1;transform:none;
+ animation-name:serve-dish;
+}
+#dishName{font-size:clamp(24px,min(5vw,5dvh),46px);margin-top:2.4dvh}
+.dish-crop:not([hidden]){position:absolute;display:block;inset:0;overflow:hidden}
+/* Each sheet has three rows, untouched on the left, tasted on the right. */
+.dish-crop img{
+ position:absolute;left:0;width:200%;max-width:none;height:auto;pointer-events:none;
+ transform:translate(var(--shift-x,0%),var(--shift-y));
+}
+#pastry:disabled .dish-crop img{--shift-x:-50%}
+#pastry:disabled .dish-crop{animation:bite-dish .38s ease-out}
+/* Allow extra height for the wine glass stem and align the pairs by their bases. */
+#dessert[data-drink] #pastry{aspect-ratio:512/544}
+.dish-crop.rocks-glass{clip-path:inset(10% 0)}
+[data-drink] .dish-crop img{--shift-x:-1.3%}
+[data-drink] #pastry:disabled .dish-crop img{--shift-x:-48.5%}
+[data-drink] #pastry:disabled .dish-crop{animation:sip .65s ease-in-out}
+@keyframes serve-dish{from{opacity:0;transform:translateY(8%) scale(.88)}}
+@keyframes bite-dish{from{transform:scale(1.1) rotate(-4deg)}50%{transform:scale(.96)}}
+@keyframes sip{from{transform:translateY(-6%) rotate(-12deg) scale(1.08)}}
+@media(max-height:540px){
+ #dessert[data-tasting] .dessert-content{top:35%}
+ #dessert[data-tasting] #pastry{width:min(75vw,47dvh)}
+ #dishName{font-size:clamp(18px,5.2dvh,26px)}
+}
+@media(max-width:520px){
+ .tasting{min-width:29px;min-height:29px}
+ .tasting .hotspot-ring{width:28px;height:28px}
+ #hotspots:has(.tasting) .floor-marker{width:44px;white-space:nowrap}
+ #hotspots:has(.tasting) .floor-marker .floor-ring{width:39px}
+ #hotspots .tasting{z-index:2}
+}
+@media(prefers-reduced-motion:reduce){
+ #dessert[data-tasting] #pastry,#dessert[data-tasting] #pastry:disabled .dish-crop{animation:none}
+}

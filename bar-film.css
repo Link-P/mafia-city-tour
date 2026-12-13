@@ -1,0 +1,14 @@
+.hotspot.bar-object{position:absolute;transform:none;min-height:0}
+.bar-object .hotspot-ring{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.bar-object:hover .hotspot-ring,.bar-object:focus-visible .hotspot-ring{transform:translate(-50%,-50%) scale(1.12)}
+.bar-object:focus-visible{outline:none}
+.bar-object:focus-visible .hotspot-ring{outline:2px solid var(--gold);outline-offset:3px}
+#barFilm{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:0;overflow:hidden;background:#000;animation:none}
+#barFilm::backdrop{background:#000}
+#barMovie{display:block;width:100%;height:100%;object-fit:contain;background:#000;outline:none}
+.bar-ending{position:absolute;z-index:1;bottom:max(11%,calc(84px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:90%}
+@media(max-height:500px){.bar-ending{top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));left:auto;bottom:auto;transform:none}}
+#barMessage{background:#171510e8;color:var(--paper);padding:12px 18px}
+#barReturn{padding:13px 25px;border:1px solid #e4cfaa85;border-radius:4px;background:#211b15ed;color:#fff1d8;font:500 15px var(--sans);box-shadow:0 4px 25px #0005;cursor:pointer}
+#barReturn:hover{background:#453426;border-color:#fff0d0}
+#barReturn:focus-visible{outline:2px solid #fff0d0;outline-offset:5px}
